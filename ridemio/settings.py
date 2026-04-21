@@ -107,6 +107,32 @@ DATABASES = {
     }
 }
 
+FRONTEND_URL = 'http://localhost:8000'
+
+#email verification
+# for production: switch to SMTP (e.g. Gmail, SendGrid, Mailgun)
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "smtp.gmail.com"
+EMAIL_USE_TLS = True
+EMAIL_PORT = 587
+EMAIL_HOST_USER = "anisholi751106@gmail.com"
+EMAIL_HOST_PASSWORD = "rneb wryf jdbd epqg"
+
+# ── TOKEN EXPIRY ──────────────────────────────────────────
+from datetime import timedelta
+ 
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME':  timedelta(minutes=60),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
+    'ROTATE_REFRESH_TOKENS':  True,
+    'BLACKLIST_AFTER_ROTATION': True,
+}
+
+# ── VERIFICATION LINK EXPIRY ──────────────────────────────
+# Django's token generator uses this setting
+# default is 3 days (259200 seconds)
+# set to 86400 for 24 hours
+PASSWORD_RESET_TIMEOUT = 86400  # 24 hours
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators

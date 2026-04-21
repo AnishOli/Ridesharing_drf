@@ -1,27 +1,47 @@
 from django.urls import path
-from rest_framework_simplejwt.views import (
-    TokenObtainPairView,
-    TokenRefreshView,
-)
+from rest_framework_simplejwt.views import TokenRefreshView
 from . import views
 
 urlpatterns = [
 
-    # ── auth ──────────────────────────────
-    path('register/',        views.RegisterView.as_view()),
-    path('login/',           TokenObtainPairView.as_view()),   # returns access + refresh
-    path('token/refresh/',   TokenRefreshView.as_view()),      # refresh access token
-    path('logout/',          views.LogoutView.as_view()),
-    path('change-password/', views.ChangePasswordView.as_view()),
+    # ── registration + verification ───────────────────────
+    path('register/',
+         views.RegisterView.as_view()),
 
-    # ── profile ───────────────────────────
-    path('me/',              views.MeView.as_view()),          # GET + PATCH
+    path('verify-email/<str:uid>/<str:token>/',
+         views.VerifyEmailView.as_view()),
 
-    # ── driver documents ──────────────────
-    path('documents/',       views.DriverDocumentListCreateView.as_view()),   # GET + POST
-    path('documents/<int:pk>/', views.DriverDocumentDetailView.as_view()),    # GET + PATCH
+    path('resend-verification/',
+         views.ResendVerificationEmailView.as_view()),
 
-    # ── addresses ─────────────────────────
-    path('addresses/',          views.AddressListCreateView.as_view()),       # GET + POST
-    path('addresses/<int:pk>/', views.AddressDetailView.as_view()),           # GET + PATCH + DELETE
+    # ── login / logout / token ────────────────────────────
+    path('login/',
+         views.CustomLoginView.as_view()),        # replaces TokenObtainPairView
+
+    path('token/refresh/',
+         TokenRefreshView.as_view()),
+
+    path('logout/',
+         views.LogoutView.as_view()),
+
+    # ── profile ───────────────────────────────────────────
+    path('me/',
+         views.MeView.as_view()),
+
+    path('change-password/',
+         views.ChangePasswordView.as_view()),
+
+    # ── driver documents ──────────────────────────────────
+    path('documents/',
+         views.DriverDocumentListCreateView.as_view()),
+
+    path('documents/<int:pk>/',
+         views.DriverDocumentDetailView.as_view()),
+
+    # ── addresses ─────────────────────────────────────────
+    path('addresses/',
+         views.AddressListCreateView.as_view()),
+
+    path('addresses/<int:pk>/',
+         views.AddressDetailView.as_view()),
 ]
